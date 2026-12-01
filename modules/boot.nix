@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 let
@@ -96,12 +95,5 @@ in
           ];
         };
       };
-
-    # Ensure the /nix/store bind mount is unmounted before
-    # systemd-veritysetup@usr.service stops during shutdown, otherwise the
-    # verity device is still in use and deactivation fails.
-    systemd.services."systemd-veritysetup@usr" = {
-      serviceConfig.ExecStopPre = "${pkgs.util-linux}/bin/umount /nix/store || true";
-    };
   };
 }
